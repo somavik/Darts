@@ -21,6 +21,7 @@ import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import hu.somavik.darts.R
 import kotlin.math.PI
 import kotlin.math.atan2
@@ -55,7 +56,7 @@ fun DartsTable(
                     val centerX = width / 2f
                     val centerY = height / 2f
 
-                    // FONTOS: Korrigáljuk a kattintást a zoommal (scale) és az eltolással (offset) is!
+                    // Korrigáljuk a kattintást a zoommal (scale) és az eltolással (offset)
                     val xRelativeToCenter = (offset.x - centerX - offsetX) / scale
                     val yRelativeToCenter = (offset.y - centerY - offsetY) / scale
 
@@ -67,7 +68,7 @@ fun DartsTable(
     ) {
         Image(
             painter = painterResource(id = R.drawable.dart_board),
-            contentDescription = "Darts tábla",
+            contentDescription = stringResource(R.string.dart_board_desc),
             contentScale = ContentScale.Fit,
             modifier = Modifier
                 .fillMaxSize()
@@ -104,12 +105,11 @@ private fun handleBoardClick(
     Log.d("DartLog", "radius: $radius angle: $angle")
 
 
-    // 1. Bull vizsgálatok (százalékos sugarak alapján)
+    // Bull vizsgálatok (százalékos sugarak alapján)
     if (radius < 4.0f)return Pair(50, true) // Dupla bull
     if (radius < 11.2f) return Pair(25, false) // Sima bull
-    if (radius > 99.0f) return Pair(0, false) // Külső "Miss" (küldön a dróton túl)
+    if (radius > 99.0f) return Pair(0, false) // Külső Miss
 
-    // 2. Sektor meghatározása (20 cikkely, egyként 18 fok)
     // A standard darts tábla szektorai óramutató járásával megegyezően a 20-astól:
     val scoreList = listOf(
         20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5
@@ -119,7 +119,7 @@ private fun handleBoardClick(
     var scored = scoreList[sectorIndex]
     var wasDouble = false
 
-    // 3. Sávok (Gyűrűk) vizsgálata sugár alapján
+    //  Gyűrűk vizsgálata sugár alapján
     when {
         radius in 50.0f..60.0f -> scored *= 3 // Tripla gyűrű
         radius in 86.0f..100.0f -> {

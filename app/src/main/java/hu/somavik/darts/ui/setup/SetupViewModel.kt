@@ -12,17 +12,17 @@ class SetupViewModel : ViewModel(){
 
     // Új játékos hozzáadása a listához
     fun addPlayer(name: String) {
-        // 1. Lekérjük a jelenlegi állapotot
+        // Lekérjük a jelenlegi állapotot
         val currentState = _uiState.value
 
-        // 2. Csinálunk egy módosítható másolatot a listáról
+        // Csinálunk egy módosítható másolatot a listáról
         val currentList = currentState.playerNames.toMutableList()
 
-        // 3. Hozzáadjuk az új nevet, ha nem üres
+        // Hozzáadjuk az új nevet, ha nem üres
         if (name.isNotBlank()) {
             currentList.add(name)
 
-            // 4. Beállítjuk az új állapotot
+            // Beállítjuk az új állapotot
             _uiState.value = currentState.copy(playerNames = currentList)
         }
     }
@@ -37,7 +37,7 @@ class SetupViewModel : ViewModel(){
             _uiState.value = currentState.copy(playerNames = currentList)
         }
     }
-    // Játékosok átsorrendezése (Cserélés a drag-and-drop / fel-le mozgatáshoz)
+    // Játékosok átsorrendezése
     fun swapPlayers(fromIndex: Int, toIndex: Int) {
         val currentState = _uiState.value
         val currentList = currentState.playerNames.toMutableList()

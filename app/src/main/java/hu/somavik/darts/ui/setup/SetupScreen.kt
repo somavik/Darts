@@ -1,5 +1,7 @@
 package hu.somavik.darts.ui.home
 
+import androidx.compose.ui.res.stringResource
+import hu.somavik.darts.R
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -33,11 +35,11 @@ fun SetupScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = "Darts Játék Beállítása",
+            text = stringResource(R.string.setup_title),
             style = MaterialTheme.typography.headlineMedium
         )
 
-        // --- ÚJ JÁTÉKOS HOZZÁADÁSA ---
+        // Új játékos hozzáadása
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -46,7 +48,7 @@ fun SetupScreen(
             OutlinedTextField(
                 value = newPlayerName,
                 onValueChange = { newPlayerName = it },
-                label = { Text("Játékos neve") },
+                label = { Text(stringResource(R.string.player_name_label)) },
                 modifier = Modifier.weight(1f)
             )
 
@@ -58,13 +60,13 @@ fun SetupScreen(
                     }
                 }
             ) {
-                Text("Hozzáad")
+                Text(stringResource(R.string.add_button))
             }
         }
 
-        // --- JÁTÉKOSOK LISTÁJA ÉS SORRENDJE ---
+        // Játékosok listája és sorrendje
         Text(
-            text = "Játékosok sorrendje:",
+            text = stringResource(R.string.player_order_label),
             style = MaterialTheme.typography.titleMedium
         )
 
@@ -99,7 +101,7 @@ fun SetupScreen(
                                 onClick = { setupViewModel.swapPlayers(index, index - 1) },
                                 enabled = index > 0 // Ha nem az első elem
                             ) {
-                                Icon(Icons.Default.KeyboardArrowUp, contentDescription = "Előre")
+                                Icon(Icons.Default.KeyboardArrowUp, contentDescription = stringResource(R.string.move_up_desc))
                             }
 
                             // Lefelé mozgatás
@@ -107,7 +109,7 @@ fun SetupScreen(
                                 onClick = { setupViewModel.swapPlayers(index, index + 1) },
                                 enabled = index < uiState.playerNames.size - 1 // Ha nem az utolsó elem
                             ) {
-                                Icon(Icons.Default.KeyboardArrowDown, contentDescription = "Hátra")
+                                Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.move_down_desc))
                             }
 
                             // Törlés (minimum 2 játékos maradhat)
@@ -115,7 +117,7 @@ fun SetupScreen(
                                 onClick = { setupViewModel.removePlayer(index) },
                                 enabled = uiState.playerNames.size > 2
                             ) {
-                                Icon(Icons.Default.Delete, contentDescription = "Törlés")
+                                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete_desc))
                             }
                         }
                     }
@@ -125,14 +127,14 @@ fun SetupScreen(
 
         Divider()
 
-        // --- NYERT LEGEK SZÁMA ---
+        // Nyert legek száma
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "Nyert leg a győzelemhez: ${uiState.winningLegs}",
+                text = stringResource(R.string.winning_legs_label, uiState.winningLegs),
                 style = MaterialTheme.typography.bodyLarge
             )
 
@@ -156,12 +158,12 @@ fun SetupScreen(
             }
         }
 
-        // --- JÁTÉK INDÍTÁSA GOMB ---
+        // Játék indítása gomb
         Button(
             onClick = onStartGame,
             modifier = Modifier.fillMaxWidth()
         ) {
-            Text(text = "Játék Indítása")
+            Text(text = stringResource(R.string.start_game_button))
         }
     }
 }

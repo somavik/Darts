@@ -42,7 +42,7 @@ class GameViewModel(
     // A történet, amiben tároljuk az elmentett köröket
     private val _history = mutableListOf<GameStateSnapshot>()
 
-    // 1. A játékosok listája a memóriában (itt a hardkódolt 2 játékos)
+    // A játékosok listája a memóriában (itt a hardkódolt 2 játékos)
     private val _players = MutableStateFlow(
         playerNames.mapIndexed { index, name ->
             Player(id = (index + 1).toLong(), name = name, score = 501)
@@ -58,14 +58,14 @@ class GameViewModel(
 
     val canConfirmRound = _canConfirmRound.asStateFlow()
 
-    // 2. Éppen melyik játékos következik (index a listában)
+    // Éppen melyik játékos következik (index a listában)
     private val _startingPlayerIndex = MutableStateFlow(0)
     val startingPlayerIndex = _startingPlayerIndex.asStateFlow()
 
     private val _activePlayerIndex = MutableStateFlow(_startingPlayerIndex.value)
     val activePlayerIndex = _activePlayerIndex.asStateFlow()
 
-    // 3. Az aktuális körben eddig dobott pontok (maximum 3 darab)
+    // Az aktuális körben eddig dobott pontok (maximum 3 darab)
     private val _currentRoundThrows = MutableStateFlow<List<DartThrow>>(emptyList())
     val currentRoundThrows = _currentRoundThrows.asStateFlow()
 
@@ -80,7 +80,7 @@ class GameViewModel(
 
     }
 
-    // Opcionális: Visszavonhatja az utolsó nyilat a körön belül, ha mellébökött
+    // Visszavonhatja az utolsó nyilat a körön belül, ha mellébökött
     fun onUndoLastThrow() {
         val currentThrows = _currentRoundThrows.value.toMutableList()
         if (currentThrows.isNotEmpty()) {
@@ -89,7 +89,7 @@ class GameViewModel(
         }
     }
 
-    // Akkor hívjuk meg, amikor a játékos rákattint a kör lezárására (ha megvan a 3 dobás)
+    // Akkor hívjuk meg, amikor a játékos rákattint a kör lezárására (ha legalább egyet dobott)
     fun onConfirmRound() {
         val throws = _currentRoundThrows.value
         if (throws.isEmpty()) return
@@ -108,7 +108,7 @@ class GameViewModel(
         val player = currentList[index]
         val newScore = player.score - roundTotal
 
-        //  ViewModel is ellenőrzi, hogy az utolsó nyíl dupla volt-e!
+        //  ViewModel is ellenőrzi, hogy az utolsó nyíl dupla volt-e
         val lastThrowWasDouble = throws.lastOrNull()?.wasDouble ?: false
 
         if (newScore > 1) {
@@ -120,7 +120,7 @@ class GameViewModel(
             _activePlayerIndex.value = (_activePlayerIndex.value + 1) % _players.value.size
         }
         else if (newScore == 0 && lastThrowWasDouble) {
-            // Csak akkor győzelem, ha 0 ÉS az utolsó dupla volt!
+            // Csak akkor győzelem, ha 0 ÉS az utolsó dupla volt
 
             for (i in currentList.indices){
                 if(i == index){

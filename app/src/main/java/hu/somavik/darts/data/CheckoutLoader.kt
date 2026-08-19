@@ -1,7 +1,7 @@
 package hu.somavik.darts.data
 
 import android.content.Context
-import hu.somavik.darts.R // Ne felejtsd el importálni az R osztályt!
+import hu.somavik.darts.R
 import hu.somavik.darts.data.model.Checkout
 
 object CheckoutLoader {
@@ -10,7 +10,6 @@ object CheckoutLoader {
     fun load(context: Context) {
         val map = mutableMapOf<Int, Checkout>()
 
-        // Így nyitjuk meg a res/raw mappából:
         context.resources.openRawResource(R.raw.darts_checkout_table).bufferedReader().useLines { lines ->
             lines.drop(1).forEach { line ->
                 val tokens = line.split(",")

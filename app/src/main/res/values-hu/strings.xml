@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Darts</string>
+    <string name="app_title">Darts Játék - 501</string>
+    <string name="undo_round_desc">Előző kör visszavonása</string>
+    <string name="confirm_round_desc">Kör lezárása</string>
+    <string name="undo_throw_desc">Visszavonás</string>
+    <string name="recommended_prefix">Ajánlott: %1$s</string>
+    <string name="current_player_label">Jelenlegi játékos: %1$s</string>
+    <string name="throws_label">Dobások: %1$s</string>
+    <string name="setup_title">Darts Játék Beállítása</string>
+    <string name="player_name_label">Játékos neve</string>
+    <string name="add_button">Hozzáad</string>
+    <string name="player_order_label">Játékosok sorrendje:</string>
+    <string name="move_up_desc">Előre</string>
+    <string name="move_down_desc">Hátra</string>
+    <string name="delete_desc">Törlés</string>
+    <string name="winning_legs_label">Nyert leg a győzelemhez: %1$d</string>
+    <string name="start_game_button">Játék Indítása</string>
+    <string name="dart_board_desc">Darts tábla</string>
+</resources>

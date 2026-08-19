@@ -17,7 +17,7 @@ import hu.somavik.darts.ui.home.SetupViewModel
 fun AppNavigation(modifier: Modifier = Modifier) {
     val backStack = remember { mutableStateListOf<Screen>(Screen.SetupScreenDestination) }
 
-    // A megosztott ViewModel, ami az AppNavigationban él
+    // ViewModel, ami az AppNavigationban él
     val setupViewModel: SetupViewModel = viewModel()
 
     NavDisplay(
@@ -39,7 +39,7 @@ fun AppNavigation(modifier: Modifier = Modifier) {
             }
 
             entry<Screen.GameScreenDestination> {
-                // A GameScreen közvetlenül eléri a SetupViewModel-t és onnan veszi a neveket!
+                // A GameScreen közvetlenül eléri a SetupViewModel-t és onnan veszi a neveket
                 GameScreen(
                     setupViewModel = setupViewModel,
                     onGameEnd = {

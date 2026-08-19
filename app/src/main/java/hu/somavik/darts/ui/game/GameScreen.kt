@@ -38,7 +38,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
+import hu.somavik.darts.R
 import hu.somavik.darts.data.CheckoutLoader
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.ui.home.SetupViewModel
@@ -79,7 +81,7 @@ fun GameScreen(
     //  Ha az isMatchOver igaz lesz, meghívjuk az onGameEnd-et
     LaunchedEffect(isMatchOver) {
         if (isMatchOver) {
-            // Itt akár kiírhatsz egy dialógust is, vagy azonnal visszaléptethetsz:
+            // Valamilyen játékvége ablak todo
             onGameEnd()
         }
     }
@@ -88,7 +90,7 @@ fun GameScreen(
         modifier = modifier,
         topBar = {
             TopAppBar(
-                title = { Text(text = "Darts Játék - 501") },
+                title = { Text(text = stringResource(R.string.app_title)) },
                 actions = {
                     IconButton(
                         onClick = { gameViewModel.undoLastRound() },
@@ -96,7 +98,7 @@ fun GameScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.ArrowBack,
-                            contentDescription = "Előző kör visszavonása",
+                            contentDescription = stringResource(R.string.undo_round_desc),
                             tint = if (canUndo) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
                         )
@@ -106,7 +108,7 @@ fun GameScreen(
                         enabled = currentRoundThrows.isNotEmpty()
                     ) {
                         Icon(Icons.Default.Check,
-                            contentDescription = "Kör lezárása",
+                            contentDescription = stringResource(R.string.confirm_round_desc),
                             tint = if (currentRoundThrows.isNotEmpty()) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
                         )
@@ -116,14 +118,13 @@ fun GameScreen(
         },
         floatingActionButton = {
             FloatingActionButton(onClick = { gameViewModel.onUndoLastThrow() }) {
-                Icon(Icons.Default.Refresh, contentDescription = "Visszavonás")
+                Icon(Icons.Default.Refresh, contentDescription = stringResource(R.string.undo_throw_desc))
             }
         },
         bottomBar = {
             BottomAppBar(
                 modifier = Modifier.fillMaxWidth()
             ) {
-                // A Box biztosítja, hogy a tartalom tökéletesen középre kerüljön
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
@@ -188,7 +189,7 @@ fun GameScreen(
 
                         if (recommendation != null && dartsLeft >= recommendation.size() && isCurrentPlayer) {
                             Text(
-                                text = "Ajánlott: ${recommendation.toString()}",
+                                text = stringResource(R.string.recommended_prefix, recommendation.toString()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.secondary
                             )
@@ -206,17 +207,16 @@ fun GameScreen(
             Spacer(modifier = Modifier.height(16.dp))
 
             Text(
-                text = "Jelenlegi játékos: ${activePlayer?.name}",
+                text = stringResource(R.string.current_player_label, activePlayer?.name ?: ""),
                 style = MaterialTheme.typography.titleMedium
             )
             Text(
-                text = "Dobások: ${currentThrows.joinToString(" - ") { it.score.toString() }}",
+                text = stringResource(R.string.throws_label, currentThrows.joinToString(" - ") { it.score.toString() }),
                 style = MaterialTheme.typography.bodyLarge
             )
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Itt hívod meg a darts tábládat
             DartsTable(
                 onDartThrown = { score, isDouble -> gameViewModel.onSingleDartThrown(score, isDouble) },
                 modifier = Modifier.fillMaxWidth()
