@@ -1,13 +1,16 @@
 # Darts - 501 Scorer
 
-A simple and intuitive Android application to track scores during a 501 darts game. Built with modern Android development tools.
+This application was born out of frustration with traditional darts calculators that require manual addition and multiplication. 
+I developed a solution that automates the scoring process through a visual interface. 
+By simply tapping the screen where the three darts landed, the app parses the input and does all the math automatically.
 
 ## Features
 - **Score Tracking**: Easily track scores for multiple players.
 - **Dynamic Calculation**: Real-time score updates and round totals.
 - **Undo Functionality**: Mistakes happen! Undo individual throws or entire rounds.
 - **Leg Support**: Track who won each leg and set the winning condition.
-- **Modern UI**: Clean interface built with Jetpack Compose and Material 3.
+- **Comfortable UI**: The sectors of the table are big enough for a regular sized finger, but you can zoom in too, if you need to be more precise.
+- **Checkout Hints**: Provides real-time checkout recommendations based on the remaining score.
 
 ## Screenshots
 <p align="center">
