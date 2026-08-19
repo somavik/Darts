@@ -10,11 +10,10 @@ A simple and intuitive Android application to track scores during a 501 darts ga
 - **Modern UI**: Clean interface built with Jetpack Compose and Material 3.
 
 ## Screenshots
-*Place your screenshots here to showcase the app!*
-<!-- 
-![Game Screen](screenshots/game_screen.png)
-![Setup Screen](screenshots/setup_screen.png)
--->
+<p align="center">
+  <img src="settings.png" width="30%" alt="Setup Screen" />
+  <img src="game.png" width="30%" alt="Game Screen" />
+</p>
 
 ## Getting Started
 1. **Clone the repo**:
