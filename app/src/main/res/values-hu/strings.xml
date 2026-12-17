@@ -31,4 +31,5 @@
     <string name="stat_first24">Első 24</string>
     <string name="stat_legs">Legek</string>
     <string name="sort_name">Név</string>
+    <string name="leg_average_label">Átlag: %1$s</string>
 </resources>

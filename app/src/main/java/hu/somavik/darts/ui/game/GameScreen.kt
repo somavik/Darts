@@ -184,6 +184,16 @@ fun GameScreen(
                             color = if (index == activeIndex) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
                         )
 
+                        // Az aktuális leg háromnyilas átlaga (csak a lezárt körök alapján)
+                        Text(
+                            text = stringResource(
+                                R.string.leg_average_label,
+                                if (player.dartsThrownInLeg > 0) "%.2f".format(player.legAverage) else "–"
+                            ),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = if (isCurrentPlayer) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
                         val recommendation = CheckoutLoader.getRecommendation(displayedScore)
                         val dartsLeft = 3 - currentThrows.size
 
