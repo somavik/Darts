@@ -5,13 +5,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.data.model.Player
+import hu.somavik.darts.data.model.PlayerLegStats
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.update
 
 class GameViewModel(
-    gameSetupState: GameSetupState
+    gameSetupState: GameSetupState,
+    // Egy leg végén hívódik meg a szervernek küldendő statisztikákkal
+    private val onLegFinished: (List<PlayerLegStats>) -> Unit = {}
 ) : ViewModel() {
 
     // Jelzi, hogy vége van-e a meccsnek
@@ -49,7 +50,6 @@ class GameViewModel(
             Player(id = profile.id, name = profile.name, score = 501)
         }
     )
-
     val players = _players.asStateFlow()
 
     // Opcionális: nyomon követhetjük, hogy van-e mit visszavonni (a gomb inaktívvá tételéhez)
@@ -57,7 +57,6 @@ class GameViewModel(
     val canUndo = _canUndo.asStateFlow()
 
     private val _canConfirmRound = MutableStateFlow(false)
-
     val canConfirmRound = _canConfirmRound.asStateFlow()
 
     // Éppen melyik játékos következik (index a listában)
@@ -79,7 +78,6 @@ class GameViewModel(
         // Hozzáadjuk a dobást az aktuális körhöz
         currentThrows.add(DartThrow(scoredPoints, wasDouble))
         _currentRoundThrows.value = currentThrows
-
     }
 
     // Visszavonhatja az utolsó nyilat a körön belül, ha mellébökött
@@ -112,56 +110,41 @@ class GameViewModel(
 
         //  ViewModel is ellenőrzi, hogy az utolsó nyíl dupla volt-e
         val lastThrowWasDouble = throws.lastOrNull()?.wasDouble ?: false
+        val throwScores = throws.map { it.score }
 
         if (newScore > 1) {
-            currentList[index] = player.copy(
-                score = newScore,
-                dartsThrownInLeg = player.dartsThrownInLeg + throws.size
-            )
+            currentList[index] = player.afterRound(throwScores, isBust = false)
             _players.value = currentList
-            _activePlayerIndex.value = (_activePlayerIndex.value + 1) % _players.value.size
+            _activePlayerIndex.value = (_activePlayerIndex.value + 1) % currentList.size
         }
         else if (newScore == 0 && lastThrowWasDouble) {
             // Csak akkor győzelem, ha 0 ÉS az utolsó dupla volt
+            currentList[index] = player.afterRound(throwScores, isBust = false)
 
-            for (i in currentList.indices){
-                if(i == index){
-                    currentList[index] = player.copy(
-                        legsWon = player.legsWon + 1,
-                        score = 501,
-                        dartsThrownInLeg = 0
-                    )
-                }
-                else{
-                    currentList[i] = currentList[i].copy(
-                        score = 501,
-                        dartsThrownInLeg = 0
-                    )
-                }
-            }
-            _players.value = currentList
+            // A statisztikákat még a nullázás előtt kell kiszámolni
+            onLegFinished(currentList.mapNotNull { it.toLegStats() })
+
+            val newLegPlayers = currentList.mapIndexed { i, p -> p.startNewLeg(wonLastLeg = i == index) }
+            _players.value = newLegPlayers
 
             // Ellenőrizzük, hogy valaki elérte-e a winningLegs-et
-            val winner = currentList.find { it.legsWon >= winningLegs }
+            val winner = newLegPlayers.find { it.legsWon >= winningLegs }
             if (winner != null) {
                 // Meccs vége! Beállítjuk az eseményt és a győztest
                 _isMatchOver.value = true
                 _winnerName.value = winner.name
             } else {
                 // Ha még nincs vége a meccsnek, jöhet a következő leg és a következő kezdő
-                _startingPlayerIndex.value = (_startingPlayerIndex.value + 1) % _players.value.size
+                _startingPlayerIndex.value = (_startingPlayerIndex.value + 1) % newLegPlayers.size
                 _activePlayerIndex.value = _startingPlayerIndex.value
             }
-
         }
         else {
             // Bust / Hiba vagy szabálytalan kiszállási kísérlet (pl. simával érte el a 0-t)
             Log.d("DartLog", "Bust vagy szabálytalan kiszállás: $newScore")
-            currentList[index] = player.copy(
-                dartsThrownInLeg = player.dartsThrownInLeg + throws.size
-            )
+            currentList[index] = player.afterRound(throwScores, isBust = true)
             _players.value = currentList
-            _activePlayerIndex.value = (_activePlayerIndex.value + 1) % _players.value.size
+            _activePlayerIndex.value = (_activePlayerIndex.value + 1) % currentList.size
         }
 
         _currentRoundThrows.value = emptyList()
@@ -184,12 +167,13 @@ class GameViewModel(
     }
 
     class Factory(
-        private val gameSetupState: GameSetupState
+        private val gameSetupState: GameSetupState,
+        private val onLegFinished: (List<PlayerLegStats>) -> Unit = {}
     ) : ViewModelProvider.Factory {
         @Suppress("UNCHECKED_CAST")
         override fun <T : ViewModel> create(modelClass: Class<T>): T {
             if (modelClass.isAssignableFrom(GameViewModel::class.java)) {
-                return GameViewModel(gameSetupState) as T
+                return GameViewModel(gameSetupState, onLegFinished) as T
             }
             throw IllegalArgumentException("Ismeretlen ViewModel osztály")
         }

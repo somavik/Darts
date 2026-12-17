@@ -4,13 +4,14 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.data.model.PlayerEntity
+import hu.somavik.darts.data.model.PlayerLegStats
 import hu.somavik.darts.data.model.ProfilesState
 import hu.somavik.darts.data.remote.PlayerApi
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 class SetupViewModel(
     private val playerApi: PlayerApi? = null
@@ -45,6 +46,23 @@ class SetupViewModel(
         _uiState.update { state ->
             if (state.players.any { it.id != null && it.id == profile.id }) state // helyi (null id-jú) játékost ne tekintsen azonosnak
             else state.copy(players = state.players + profile)
+        }
+    }
+
+    // Egy befejezett leg statisztikáinak mentése a szerverre
+    fun saveLegStats(stats: List<PlayerLegStats>) {
+        val api = playerApi ?: return       // nincs szerver: nincs mit menteni
+        if (stats.isEmpty()) return         // csak helyi játékosok játszottak
+
+        viewModelScope.launch {
+            try {
+                api.postLegStats(stats)
+                loadProfiles()              // a kezdőképernyőn már a frissített statisztikák látszanak
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // A mentés nem sikerült; a játék ettől még zavartalanul folytatódik
+            }
         }
     }
 
