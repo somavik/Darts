@@ -30,7 +30,6 @@ By simply tapping the screen where the three darts landed, the app parses the in
    ```properties
    darts.apiBaseUrl=https://your-worker.workers.dev
    ```
-   For a local server started with `npx wrangler dev`, use `http://10.0.2.2:8787` on the emulator.
    Without this setting, players can still be added by name.
 4. **Run the app**:
    Deploy to an emulator or a physical Android device.

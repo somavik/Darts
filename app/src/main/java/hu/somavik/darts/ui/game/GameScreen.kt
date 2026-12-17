@@ -1,6 +1,5 @@
 package hu.somavik.darts.ui.game
 
-import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +14,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.BottomAppBar
@@ -100,7 +98,7 @@ fun GameScreen(
                         enabled = canUndo
                     ) {
                         Icon(
-                            imageVector = Icons.Default.ArrowBack,
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.undo_round_desc),
                             tint = if (canUndo) MaterialTheme.colorScheme.primary
                             else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.3f)
@@ -196,9 +194,6 @@ fun GameScreen(
 
                         val recommendation = CheckoutLoader.getRecommendation(displayedScore)
                         val dartsLeft = 3 - currentThrows.size
-
-                        Log.d("DartLog", "recom: $recommendation dartsLeft: $dartsLeft")
-
 
                         if (recommendation != null && dartsLeft >= recommendation.size() && isCurrentPlayer) {
                             Text(
