@@ -12,6 +12,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import java.util.Collections
 
 class SetupViewModel(
     private val playerApi: PlayerApi? = null
@@ -70,57 +71,35 @@ class SetupViewModel(
         playerApi?.close()
     }
 
-
     // Új játékos hozzáadása a listához
     fun addPlayer(name: String) {
-        // Lekérjük a jelenlegi állapotot
-        val currentState = _uiState.value
-
-        // Csinálunk egy módosítható másolatot a listáról
-        val currentList = currentState.players.toMutableList()
-
-        // Hozzáadjuk az új nevet, ha nem üres
-        if (name.isNotBlank()) {
-            currentList.add(PlayerEntity(name = name.trim()))
-
-            // Beállítjuk az új állapotot
-            _uiState.value = currentState.copy(players = currentList)
+        if (name.isBlank()) return
+        _uiState.update { state ->
+            state.copy(players = state.players + PlayerEntity(name = name.trim()))
         }
     }
+
     // Játékos törlése index alapján
     fun removePlayer(index: Int) {
-        val currentState = _uiState.value
-        val currentList = currentState.players.toMutableList()
-
-        // Csak akkor törlünk, ha marad legalább 2 játékos, és érvényes az index
-        if (currentList.size > 2 && index >= 0 && index < currentList.size) {
-            currentList.removeAt(index)
-            _uiState.value = currentState.copy(players = currentList)
+        _uiState.update { state ->
+            if (state.players.size > 2 && index in state.players.indices) {
+                state.copy(players = state.players.toMutableList().apply { removeAt(index) })
+            } else state
         }
     }
+
     // Játékosok átsorrendezése
     fun swapPlayers(fromIndex: Int, toIndex: Int) {
-        val currentState = _uiState.value
-        val currentList = currentState.players.toMutableList()
-
-        // Ellenőrizzük, hogy mindkét index érvényes-e a listában
-        val isFromValid = fromIndex >= 0 && fromIndex < currentList.size
-        val isToValid = toIndex >= 0 && toIndex < currentList.size
-
-        if (isFromValid && isToValid) {
-            // Klasszikus elemcserélés Temporary változóval
-            val temp = currentList[fromIndex]
-            currentList[fromIndex] = currentList[toIndex]
-            currentList[toIndex] = temp
-
-            // Frissítjük a state-et
-            _uiState.value = currentState.copy(players = currentList)
+        _uiState.update { state ->
+            val indices = state.players.indices
+            if (fromIndex in indices && toIndex in indices) {
+                state.copy(players = state.players.toMutableList().apply { Collections.swap(this, fromIndex, toIndex) })
+            } else state
         }
     }
 
     // Nyert legek számának beállítása
     fun setWinningLegs(legs: Int) {
-        val currentState = _uiState.value
-        _uiState.value = currentState.copy(winningLegs = legs)
+        _uiState.update { it.copy(winningLegs = legs) }
     }
 }

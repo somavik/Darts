@@ -2,7 +2,6 @@ package hu.somavik.darts.ui.game
 
 import android.util.Log
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.data.model.Player
 import hu.somavik.darts.data.model.PlayerLegStats
@@ -165,18 +164,4 @@ class GameViewModel(
             _canUndo.value = _history.isNotEmpty()
         }
     }
-
-    class Factory(
-        private val gameSetupState: GameSetupState,
-        private val onLegFinished: (List<PlayerLegStats>) -> Unit = {}
-    ) : ViewModelProvider.Factory {
-        @Suppress("UNCHECKED_CAST")
-        override fun <T : ViewModel> create(modelClass: Class<T>): T {
-            if (modelClass.isAssignableFrom(GameViewModel::class.java)) {
-                return GameViewModel(gameSetupState, onLegFinished) as T
-            }
-            throw IllegalArgumentException("Ismeretlen ViewModel osztály")
-        }
-    }
-
 }
