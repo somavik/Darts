@@ -23,4 +23,12 @@
     <string name="players_load_error">Nem sikerült betölteni a mentett játékosokat.</string>
     <string name="retry_button">Újra</string>
     <string name="no_saved_players">Még nincsenek mentett játékosok.</string>
+    <string name="stats_button">Statisztikák</string>
+    <string name="stats_title">Játékos statisztikák</string>
+    <string name="back_desc">Vissza</string>
+    <string name="stats_not_configured">Nincs beállítva szerver, így nincsenek mentett statisztikák.</string>
+    <string name="stat_average">Átlag</string>
+    <string name="stat_first24">Első 24</string>
+    <string name="stat_legs">Legek</string>
+    <string name="sort_name">Név</string>
 </resources>

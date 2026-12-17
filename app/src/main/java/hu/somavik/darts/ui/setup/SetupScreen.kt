@@ -15,13 +15,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import hu.somavik.darts.ui.setup.SavedProfilesSection
 
 @Composable
 fun SetupScreen(
     modifier: Modifier = Modifier,
     setupViewModel: SetupViewModel = viewModel(),
-    onStartGame: () -> Unit // Callback a játék indításához
+    onStartGame: () -> Unit, // Callback a játék indításához
+    onShowStats: () -> Unit  // Callback a statisztika képernyőhöz
 ) {
     // Figyeljük a ViewModel állapotát
     val uiState by setupViewModel.uiState.collectAsState()
@@ -166,6 +166,14 @@ fun SetupScreen(
                     Text("+")
                 }
             }
+        }
+
+        // Statisztikák megnyitása
+        OutlinedButton(
+            onClick = onShowStats,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Text(text = stringResource(R.string.stats_button))
         }
 
         // Játék indítása gomb

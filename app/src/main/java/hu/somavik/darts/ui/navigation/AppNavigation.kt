@@ -1,12 +1,12 @@
 package hu.somavik.darts.ui.navigation
 
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
-import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.compose.ui.Modifier
-import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
 import hu.somavik.darts.BuildConfig
@@ -14,6 +14,7 @@ import hu.somavik.darts.data.remote.PlayerApi
 import hu.somavik.darts.ui.game.GameScreen
 import hu.somavik.darts.ui.setup.SetupScreen
 import hu.somavik.darts.ui.setup.SetupViewModel
+import hu.somavik.darts.ui.stats.StatsScreen
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {
@@ -24,9 +25,6 @@ fun AppNavigation(modifier: Modifier = Modifier) {
         // Ha nincs megadva szervercím, a játék csak helyi játékosokkal működik
         SetupViewModel(BuildConfig.API_BASE_URL.takeIf { it.isNotBlank() }?.let(::PlayerApi))
     }
-    //takeIf { it.isNotBlank() }: a címet adja vissza, ha nem üres, egyébként null-t.
-    //?.let(::PlayerApi): ha nem null, meghívja vele a PlayerApi konstruktorát. A ::PlayerApi konstruktorreferencia, ugyanaz, mint a { PlayerApi(it) }.
-    //Az eredmény tehát PlayerApi?: pontosan az, amit a konstruktor vár.
 
     NavDisplay(
         modifier = modifier,
@@ -42,6 +40,9 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                     setupViewModel = setupViewModel,
                     onStartGame = {
                         backStack.add(Screen.GameScreenDestination) // Megkapja a közös viewModel-t
+                    },
+                    onShowStats = {
+                        backStack.add(Screen.StatsScreenDestination)
                     }
                 )
             }
@@ -54,6 +55,16 @@ fun AppNavigation(modifier: Modifier = Modifier) {
                         backStack.clear()
                         backStack.add(Screen.SetupScreenDestination)
                     }
+                )
+            }
+
+            entry<Screen.StatsScreenDestination> {
+                // Ugyanazokat a profilokat mutatja, amiket a kezdőképernyő is betöltött
+                val profilesState by setupViewModel.profilesState.collectAsState()
+                StatsScreen(
+                    profilesState = profilesState,
+                    onRefresh = setupViewModel::loadProfiles,
+                    onBack = { backStack.removeLastOrNull() }
                 )
             }
         }
