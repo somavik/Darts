@@ -9,6 +9,8 @@ import androidx.compose.ui.Modifier
 import androidx.lifecycle.ViewModel
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.ui.NavDisplay
+import hu.somavik.darts.BuildConfig
+import hu.somavik.darts.data.remote.PlayerApi
 import hu.somavik.darts.ui.game.GameScreen
 import hu.somavik.darts.ui.home.SetupScreen
 import hu.somavik.darts.ui.home.SetupViewModel
@@ -18,7 +20,13 @@ fun AppNavigation(modifier: Modifier = Modifier) {
     val backStack = remember { mutableStateListOf<Screen>(Screen.SetupScreenDestination) }
 
     // ViewModel, ami az AppNavigationban él
-    val setupViewModel: SetupViewModel = viewModel()
+    val setupViewModel: SetupViewModel = viewModel {
+        // Ha nincs megadva szervercím, a játék csak helyi játékosokkal működik
+        SetupViewModel(BuildConfig.API_BASE_URL.takeIf { it.isNotBlank() }?.let(::PlayerApi))
+    }
+    //takeIf { it.isNotBlank() }: a címet adja vissza, ha nem üres, egyébként null-t.
+    //?.let(::PlayerApi): ha nem null, meghívja vele a PlayerApi konstruktorát. A ::PlayerApi konstruktorreferencia, ugyanaz, mint a { PlayerApi(it) }.
+    //Az eredmény tehát PlayerApi?: pontosan az, amit a konstruktor vár.
 
     NavDisplay(
         modifier = modifier,

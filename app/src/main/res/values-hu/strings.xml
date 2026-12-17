@@ -17,4 +17,10 @@
     <string name="winning_legs_label">Nyert leg a győzelemhez: %1$d</string>
     <string name="start_game_button">Játék Indítása</string>
     <string name="dart_board_desc">Darts tábla</string>
+    <string name="saved_players_label">Mentett játékosok</string>
+    <string name="refresh_desc">Frissítés</string>
+    <string name="server_not_configured">Nincs beállítva szerver. A játékosokat név alapján add hozzá.</string>
+    <string name="players_load_error">Nem sikerült betölteni a mentett játékosokat.</string>
+    <string name="retry_button">Újra</string>
+    <string name="no_saved_players">Még nincsenek mentett játékosok.</string>
 </resources>

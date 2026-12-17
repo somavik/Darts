@@ -58,7 +58,7 @@ fun GameScreen(
     // A gyárnak átadjuk a fixen megkapott listát
     val gameViewModel: GameViewModel = remember {
         GameViewModel(GameSetupState(
-            playerNames = setupState.playerNames,
+            players = setupState.players,
             winningLegs = setupState.winningLegs
         ))
     }

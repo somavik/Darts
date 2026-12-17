@@ -17,4 +17,10 @@
     <string name="winning_legs_label">Legs to win: %1$d</string>
     <string name="start_game_button">Start Game</string>
     <string name="dart_board_desc">Darts board</string>
+    <string name="saved_players_label">Saved players</string>
+    <string name="refresh_desc">Refresh</string>
+    <string name="server_not_configured">No server configured. Add players by name.</string>
+    <string name="players_load_error">Could not load saved players.</string>
+    <string name="retry_button">Retry</string>
+    <string name="no_saved_players">There are no saved players yet.</string>
 </resources>

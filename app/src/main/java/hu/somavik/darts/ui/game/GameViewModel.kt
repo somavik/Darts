@@ -22,7 +22,7 @@ class GameViewModel(
     private val _winnerName = MutableStateFlow<String?>(null)
     val winnerName = _winnerName.asStateFlow()
 
-    private val playerNames =  gameSetupState.playerNames
+    private val setupPlayers = gameSetupState.players
     val winningLegs = gameSetupState.winningLegs
 
     // Segéd-adatszerkezet az időutazáshoz (egy pillanatkép a játék állásáról)
@@ -44,10 +44,12 @@ class GameViewModel(
 
     // A játékosok listája a memóriában (itt a hardkódolt 2 játékos)
     private val _players = MutableStateFlow(
-        playerNames.mapIndexed { index, name ->
-            Player(id = (index + 1).toLong(), name = name, score = 501)
+        setupPlayers.map { profile ->
+            // A szerveres profilok id-ja megmarad (a statisztikák mentéséhez kell), a helyi játékosoké null
+            Player(id = profile.id, name = profile.name, score = 501)
         }
     )
+
     val players = _players.asStateFlow()
 
     // Opcionális: nyomon követhetjük, hogy van-e mit visszavonni (a gomb inaktívvá tételéhez)

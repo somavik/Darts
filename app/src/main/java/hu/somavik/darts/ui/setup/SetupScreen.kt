@@ -15,6 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import hu.somavik.darts.ui.setup.SavedProfilesSection
 
 @Composable
 fun SetupScreen(
@@ -24,6 +25,8 @@ fun SetupScreen(
 ) {
     // Figyeljük a ViewModel állapotát
     val uiState by setupViewModel.uiState.collectAsState()
+
+    val profilesState by setupViewModel.profilesState.collectAsState()
 
     // Ideiglenes változó az új játékos nevének bevételéhez a TextField-ből
     var newPlayerName by remember { mutableStateOf("") }
@@ -63,6 +66,13 @@ fun SetupScreen(
                 Text(stringResource(R.string.add_button))
             }
         }
+        // Szerverről betöltött játékosprofilok
+        SavedProfilesSection(
+            profilesState = profilesState,
+            selectedPlayers = uiState.players,
+            onProfileClick = setupViewModel::addProfile,
+            onRefresh = setupViewModel::loadProfiles
+        )
 
         // Játékosok listája és sorrendje
         Text(
@@ -76,7 +86,7 @@ fun SetupScreen(
                 .fillMaxWidth(),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            itemsIndexed(uiState.playerNames) { index, playerName ->
+            itemsIndexed(uiState.players) { index, player ->
                 Card(
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant)
@@ -90,7 +100,7 @@ fun SetupScreen(
                     ) {
                         // Sorszám és név
                         Text(
-                            text = "${index + 1}. $playerName",
+                            text = "${index + 1}. ${player.name}",
                             style = MaterialTheme.typography.bodyLarge
                         )
 
@@ -107,7 +117,7 @@ fun SetupScreen(
                             // Lefelé mozgatás
                             IconButton(
                                 onClick = { setupViewModel.swapPlayers(index, index + 1) },
-                                enabled = index < uiState.playerNames.size - 1 // Ha nem az utolsó elem
+                                enabled = index < uiState.players.size - 1 // Ha nem az utolsó elem
                             ) {
                                 Icon(Icons.Default.KeyboardArrowDown, contentDescription = stringResource(R.string.move_down_desc))
                             }
@@ -115,7 +125,7 @@ fun SetupScreen(
                             // Törlés (minimum 2 játékos maradhat)
                             IconButton(
                                 onClick = { setupViewModel.removePlayer(index) },
-                                enabled = uiState.playerNames.size > 2
+                                enabled = uiState.players.size > 2
                             ) {
                                 Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.delete_desc))
                             }
