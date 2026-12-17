@@ -12,8 +12,8 @@ import androidx.navigation3.ui.NavDisplay
 import hu.somavik.darts.BuildConfig
 import hu.somavik.darts.data.remote.PlayerApi
 import hu.somavik.darts.ui.game.GameScreen
-import hu.somavik.darts.ui.home.SetupScreen
-import hu.somavik.darts.ui.home.SetupViewModel
+import hu.somavik.darts.ui.setup.SetupScreen
+import hu.somavik.darts.ui.setup.SetupViewModel
 
 @Composable
 fun AppNavigation(modifier: Modifier = Modifier) {

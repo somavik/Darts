@@ -43,7 +43,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import hu.somavik.darts.R
 import hu.somavik.darts.data.CheckoutLoader
 import hu.somavik.darts.data.model.GameSetupState
-import hu.somavik.darts.ui.home.SetupViewModel
+import hu.somavik.darts.ui.setup.SetupViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

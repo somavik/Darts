@@ -25,7 +25,14 @@ By simply tapping the screen where the three darts landed, the app parses the in
    ```
 2. **Open in Android Studio**:
    Import the project and wait for Gradle sync to complete.
-3. **Run the app**:
+3. **(Optional) Connect to the player profile server**:
+   Add the server address to `local.properties` in the project root:
+   ```properties
+   darts.apiBaseUrl=https://your-worker.workers.dev
+   ```
+   For a local server started with `npx wrangler dev`, use `http://10.0.2.2:8787` on the emulator.
+   Without this setting, players can still be added by name.
+4. **Run the app**:
    Deploy to an emulator or a physical Android device.
 
 ## Tech Stack

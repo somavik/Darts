@@ -1,4 +1,4 @@
-package hu.somavik.darts.ui.home
+package hu.somavik.darts.ui.setup
 
 import androidx.compose.ui.res.stringResource
 import hu.somavik.darts.R

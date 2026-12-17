@@ -21,8 +21,8 @@ import hu.somavik.darts.data.CheckoutLoader
 import hu.somavik.darts.data.model.GameSetupState
 import hu.somavik.darts.ui.theme.DartsTheme
 import hu.somavik.darts.ui.game.GameScreen
-import hu.somavik.darts.ui.home.SetupScreen
-import hu.somavik.darts.ui.home.SetupViewModel
+import hu.somavik.darts.ui.setup.SetupScreen
+import hu.somavik.darts.ui.setup.SetupViewModel
 import hu.somavik.darts.ui.navigation.AppNavigation
 
 class MainActivity : ComponentActivity() {
